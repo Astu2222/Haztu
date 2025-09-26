@@ -1200,10 +1200,406 @@ usageCode: { lang: "js", content: "function crearLista(nombre,...items){ console
   usageDescription: "Controlar fallos sin romper la ejecución",
   usageCode: { lang: "js", content: "try{ JSON.parse('mal'); } catch(e){ console.log('Error'); }" }
 },
-
-
-
-
+{
+  id: 151,
+  name: "151. Custom Error",
+  description: "Crear errores personalizados",
+  code: { lang: "js", content: "class MiError extends Error { constructor(msg){ super(msg); this.name='MiError'; } }\nthrow new MiError('Algo falló');" },
+  usageDescription: "Definir tipos de error específicos",
+  usageCode: { lang: "js", content: "try { throw new MiError('Ups'); } catch(e){ console.log(e.name, e.message); }" }
+},
+{
+  id: 152,
+  name: "152. console.table",
+  description: "Mostrar arrays u objetos como tabla",
+  code: { lang: "js", content: "let arr=[{name:'Ana',age:25},{name:'Luis',age:30}];\nconsole.table(arr);" },
+  usageDescription: "Visualizar datos estructurados fácilmente",
+  usageCode: { lang: "js", content: "console.table({a:1,b:2,c:3});" }
+},
+{
+  id: 153,
+  name: "153. console.group / groupEnd",
+  description: "Agrupar logs en consola",
+  code: { lang: "js", content: "console.group('Grupo'); console.log('Uno'); console.log('Dos'); console.groupEnd();" },
+  usageDescription: "Organizar información en la consola",
+  usageCode: { lang: "js", content: "console.groupCollapsed('Oculto'); console.log('Mensaje'); console.groupEnd();" }
+},
+{
+  id: 154,
+  name: "154. console.assert",
+  description: "Mostrar mensaje solo si la condición es falsa",
+  code: { lang: "js", content: "console.assert(1===2,'No coincide');" },
+  usageDescription: "Depuración rápida",
+  usageCode: { lang: "js", content: "console.assert('a'==='a','Error');" }
+},
+{
+  id: 155,
+  name: "155. Destructuring nested",
+  description: "Extraer valores de objetos anidados",
+  code: { lang: "js", content: "let obj={user:{name:'Ana',age:25}};\nlet {user:{name,age}}=obj;\nconsole.log(name,age);" },
+  usageDescription: "Acceder fácilmente a valores profundos",
+  usageCode: { lang: "js", content: "let {user:{age}}=obj; console.log(age);" }
+},
+{
+  id: 156,
+  name: "156. Destructuring arrays",
+  description: "Asignar variables desde arrays",
+  code: { lang: "js", content: "let arr=[1,2,3]; let [a,b]=arr; console.log(a,b);" },
+  usageDescription: "Extraer elementos de manera rápida",
+  usageCode: { lang: "js", content: "let [first,,third]=arr; console.log(first,third);" }
+},
+{
+  id: 157,
+  name: "157. Destructuring with defaults",
+  description: "Valores por defecto en destructuring",
+  code: { lang: "js", content: "let {x=10,y=20}={x:5}; console.log(x,y);" },
+  usageDescription: "Evitar undefined al extraer valores",
+  usageCode: { lang: "js", content: "let [a=1,b=2]=[undefined,5]; console.log(a,b);" }
+},
+{
+  id: 158,
+  name: "158. Function default parameters",
+  description: "Valores por defecto para parámetros",
+  code: { lang: "js", content: "function saludar(nombre='Anonimo'){ console.log('Hola',nombre); }\nsaludar(); saludar('Ana');" },
+  usageDescription: "Evitar chequear undefined dentro de la función",
+  usageCode: { lang: "js", content: "function suma(a=0,b=0){ return a+b; } console.log(suma(5));" }
+},
+{
+  id: 159,
+  name: "159. Function rest parameters",
+  description: "Recoger múltiples argumentos en un array",
+  code: { lang: "js", content: "function suma(...nums){ return nums.reduce((a,b)=>a+b,0); }\nconsole.log(suma(1,2,3));" },
+  usageDescription: "Funciones flexibles que aceptan N argumentos",
+  usageCode: { lang: "js", content: "function concatStrings(...strs){ return strs.join('-'); }" }
+},
+{
+  id: 160,
+  name: "160. Function spread arguments",
+  description: "Expandir array en argumentos",
+  code: { lang: "js", content: "let nums=[1,2,3];\nconsole.log(Math.max(...nums));" },
+  usageDescription: "Pasar arrays como argumentos individuales",
+  usageCode: { lang: "js", content: "console.log(Math.min(...[10,5,8]));" }
+},
+{
+  id: 161,
+  name: "161. Arrow functions",
+  description: "Sintaxis corta de funciones",
+  code: { lang: "js", content: "const suma=(a,b)=>a+b;\nconsole.log(suma(2,3));" },
+  usageDescription: "Funciones compactas y claras",
+  usageCode: { lang: "js", content: "let square = n => n*n; console.log(square(5));" }
+},
+{
+  id: 162,
+  name: "162. Arrow function with no parentheses",
+  description: "Cuando solo hay un parámetro",
+  code: { lang: "js", content: "const doble=n=>n*2;\nconsole.log(doble(4));" },
+  usageDescription: "Simplificar aún más funciones de un solo argumento",
+  usageCode: { lang: "js", content: "let greet=name=>`Hola ${name}`; console.log(greet('Ana'));" }
+},
+{
+  id: 163,
+  name: "163. Arrow function returning object",
+  description: "Envolver objeto en paréntesis",
+  code: { lang: "js", content: "const crearUser=id=>({id,name:'Anonimo'});\nconsole.log(crearUser(1));" },
+  usageDescription: "Evitar confundir llaves con bloque de función",
+  usageCode: { lang: "js", content: "const obj=()=>({a:1}); console.log(obj());" }
+},
+{
+  id: 164,
+  name: "164. Template literals",
+  description: "Interpolar variables en strings",
+  code: { lang: "js", content: "let name='Ana'; console.log(`Hola ${name}`);" },
+  usageDescription: "Evitar concatenaciones con +",
+  usageCode: { lang: "js", content: "let x=5; let y=10; console.log(`Suma: ${x+y}`);" }
+},
+{
+  id: 165,
+  name: "165. Template literals multiline",
+  description: "Strings de múltiples líneas",
+  code: { lang: "js", content: "let multi=`Linea1\nLinea2\nLinea3`;\nconsole.log(multi);" },
+  usageDescription: "Mejor legibilidad sin \\n",
+  usageCode: { lang: "js", content: "console.log(`Primera\nSegunda\nTercera`);" }
+},
+{
+  id: 166,
+  name: "166. Tagged template literals",
+  description: "Procesar template strings con función",
+  code: { lang: "js", content: "function tag(strings,...values){ return strings[0]+values[0]+'!'; }\nlet msg=tag`Hola ${'Ana'}`;\nconsole.log(msg);" },
+  usageDescription: "Customizar interpolaciones",
+  usageCode: { lang: "js", content: "function t(s,...v){ return v.join('-'); } console.log(t`1${2}3${4}`);" }
+},
+{
+  id: 167,
+  name: "167. String.includes",
+  description: "Verificar si contiene substring",
+  code: { lang: "js", content: "'Hola mundo'.includes('mundo');" },
+  usageDescription: "Búsqueda sencilla sin regex",
+  usageCode: { lang: "js", content: "'abc'.includes('b');" }
+},
+{
+  id: 168,
+  name: "168. String.startsWith / endsWith",
+  description: "Verificar inicio o fin del string",
+  code: { lang: "js", content: "'Hola mundo'.startsWith('Ho'); 'Hola mundo'.endsWith('do');" },
+  usageDescription: "Validar formatos de texto",
+  usageCode: { lang: "js", content: "'test.js'.endsWith('.js');" }
+},
+{
+  id: 169,
+  name: "169. String.trim / trimStart / trimEnd",
+  description: "Eliminar espacios innecesarios",
+  code: { lang: "js", content: "'  Hola  '.trim(); '  Hola  '.trimStart(); '  Hola  '.trimEnd();" },
+  usageDescription: "Limpiar strings antes de procesarlos",
+  usageCode: { lang: "js", content: "'  test  '.trim();" }
+},
+{
+  id: 170,
+  name: "170. String.split / join",
+  description: "Separar y unir strings",
+  code: { lang: "js", content: "'a,b,c'.split(','); ['a','b','c'].join('-');" },
+  usageDescription: "Convertir entre strings y arrays",
+  usageCode: { lang: "js", content: "'1 2 3'.split(' ');" }
+},
+{
+  id: 171,
+  name: "171. Array.map",
+  description: "Transformar cada elemento",
+  code: { lang: "js", content: "[1,2,3].map(n=>n*2);" },
+  usageDescription: "Generar nuevos arrays sin mutar",
+  usageCode: { lang: "js", content: "['a','b'].map(c=>c.toUpperCase());" }
+},
+{
+  id: 172,
+  name: "172. Array.filter",
+  description: "Filtrar elementos según condición",
+  code: { lang: "js", content: "[1,2,3,4].filter(n=>n%2===0);" },
+  usageDescription: "Seleccionar elementos deseados",
+  usageCode: { lang: "js", content: "['Ana','Luis'].filter(n=>n.length>3);" }
+},
+{
+  id: 173,
+  name: "173. Array.reduce",
+  description: "Reducir array a un valor",
+  code: { lang: "js", content: "[1,2,3,4].reduce((a,b)=>a+b,0);" },
+  usageDescription: "Acumular resultados de arrays",
+  usageCode: { lang: "js", content: "['a','b','c'].reduce((acc,v)=>acc+v,'');" }
+},
+{
+  id: 174,
+  name: "174. Array.forEach",
+  description: "Iterar sin retorno",
+  code: { lang: "js", content: "[1,2,3].forEach(n=>console.log(n));" },
+  usageDescription: "Realizar acciones sobre cada elemento",
+  usageCode: { lang: "js", content: "['x','y'].forEach(c=>console.log(c));" }
+},
+{
+  id: 175,
+  name: "175. Array.find / findIndex",
+  description: "Buscar elemento o su índice",
+  code: { lang: "js", content: "[1,2,3].find(n=>n>1); [1,2,3].findIndex(n=>n>1);" },
+  usageDescription: "Localizar elementos fácilmente",
+  usageCode: { lang: "js", content: "['a','b','c'].findIndex(x=>x==='b');" }
+},
+{
+  id: 176,
+  name: "176. Array.some / every",
+  description: "Verificar condición parcial o total",
+  code: { lang: "js", content: "[1,2,3].some(n=>n>2); [1,2,3].every(n=>n>0);" },
+  usageDescription: "Chequear arrays con condiciones",
+  usageCode: { lang: "js", content: "[].every(x=>x); [].some(x=>x);" }
+},
+{
+  id: 177,
+  name: "177. Array.includes",
+  description: "Saber si contiene valor",
+  code: { lang: "js", content: "[1,2,3].includes(2);" },
+  usageDescription: "Búsqueda simple",
+  usageCode: { lang: "js", content: "['a','b'].includes('b');" }
+},
+{
+  id: 178,
+  name: "178. Array.flat / flatMap",
+  description: "Aplanar arrays",
+  code: { lang: "js", content: "[[1,2],[3,4]].flat(); [1,2,3,4].flatMap(n=>[n,n*2]);" },
+  usageDescription: "Simplificar arrays anidados",
+  usageCode: { lang: "js", content: "[[1,[2]]].flat(2);" }
+},
+{
+  id: 179,
+  name: "179. Array.concat",
+  description: "Unir arrays",
+  code: { lang: "js", content: "[1,2].concat([3,4]);" },
+  usageDescription: "Fusionar arrays sin mutarlos",
+  usageCode: { lang: "js", content: "['a'].concat(['b','c']);" }
+},
+{
+  id: 180,
+  name: "180. Array.slice / splice",
+  description: "Copiar o modificar arrays",
+  code: { lang: "js", content: "[1,2,3,4].slice(1,3); let a=[1,2,3]; a.splice(1,1,'x');" },
+  usageDescription: "Obtener subarrays o reemplazar elementos",
+  usageCode: { lang: "js", content: "let arr=[1,2,3]; arr.splice(0,1); console.log(arr);" }
+},
+{
+  id: 181,
+  name: "181. Array.reverse / sort",
+  description: "Invertir o ordenar arrays",
+  code: { lang: "js", content: "[1,3,2].sort(); [1,2,3].reverse();" },
+  usageDescription: "Manipular orden de elementos",
+  usageCode: { lang: "js", content: "['b','a'].sort();" }
+},
+{
+  id: 182,
+  name: "182. Array.findLast / findLastIndex",
+  description: "Buscar último elemento que cumple condición",
+  code: { lang: "js", content: "[1,2,3,4].findLast(n=>n<4); [1,2,3,4].findLastIndex(n=>n<4);" },
+  usageDescription: "Obtener últimos coincidencias",
+  usageCode: { lang: "js", content: "[5,6,7,8].findLast(n=>n>5);" }
+},
+{
+  id: 183,
+  name: "183. Array.at",
+  description: "Acceder por índice, incluso negativo",
+  code: { lang: "js", content: "[10,20,30].at(1); [10,20,30].at(-1);" },
+  usageDescription: "Simplificar acceso a elementos finales",
+  usageCode: { lang: "js", content: "['a','b','c'].at(-2);" }
+},
+{
+  id: 184,
+  name: "184. WeakRef",
+  description: "Referencia débil a objeto",
+  code: { lang: "js", content: "let obj={x:10}; let ref=new WeakRef(obj);\nconsole.log(ref.deref().x);" },
+  usageDescription: "Evitar retención de memoria innecesaria",
+  usageCode: { lang: "js", content: "obj=null; console.log(ref.deref());" }
+},
+{
+  id: 185,
+  name: "185. FinalizationRegistry",
+  description: "Ejecutar callback al recolectar objeto",
+  code: { lang: "js", content: "let reg = new FinalizationRegistry(()=>console.log('Objeto GC')); let obj={}; reg.register(obj);\nobj=null;" },
+  usageDescription: "Liberar recursos cuando objeto es eliminado",
+  usageCode: { lang: "js", content: "// Callback se llamará después de GC" }
+},
+{
+  id: 186,
+  name: "186. Proxy",
+  description: "Interceptar operaciones sobre objetos",
+  code: { lang: "js", content: "let p = new Proxy({x:10},{ get:(t,k)=>k in t?t[k]:42 });\nconsole.log(p.x); console.log(p.y);" },
+  usageDescription: "Controlar acceso y comportamiento de objetos",
+  usageCode: { lang: "js", content: "p.z=5; console.log(p.z);" }
+},
+{
+  id: 187,
+  name: "187. Reflect",
+  description: "Operaciones de bajo nivel sobre objetos",
+  code: { lang: "js", content: "let obj={a:1}; console.log(Reflect.get(obj,'a')); Reflect.set(obj,'b',2); console.log(obj);" },
+  usageDescription: "Manipular objetos de manera segura",
+  usageCode: { lang: "js", content: "Reflect.deleteProperty(obj,'a'); console.log(obj);" }
+},
+{
+  id: 188,
+  name: "188. Promise.all",
+  description: "Esperar varias promesas",
+  code: { lang: "js", content: "Promise.all([Promise.resolve(1),Promise.resolve(2)]).then(console.log);" },
+  usageDescription: "Ejecutar cuando todas se resuelvan",
+  usageCode: { lang: "js", content: "Promise.all([fetch(url1),fetch(url2)]).then(res=>console.log(res));" }
+},
+{
+  id: 189,
+  name: "189. Promise.race",
+  description: "Se resuelve con la primera promesa",
+  code: { lang: "js", content: "Promise.race([new Promise(r=>setTimeout(()=>r(1),1000)), new Promise(r=>setTimeout(()=>r(2),500))]).then(console.log);" },
+  usageDescription: "Obtener resultado más rápido",
+  usageCode: { lang: "js", content: "Promise.race([fetch(url1),fetch(url2)]).then(res=>console.log(res));" }
+},
+{
+  id: 190,
+  name: "190. Promise.allSettled",
+  description: "Esperar todas las promesas y conocer su estado",
+  code: { lang: "js", content: "Promise.allSettled([Promise.resolve(1),Promise.reject('err')]).then(console.log);" },
+  usageDescription: "Revisar éxito/fallo de varias promesas",
+  usageCode: { lang: "js", content: "Promise.allSettled([fetch(url1),fetch(url2)]).then(res=>console.log(res));" }
+},
+{
+  id: 191,
+  name: "191. Promise.any",
+  description: "Se resuelve con la primera promesa exitosa",
+  code: { lang: "js", content: "Promise.any([Promise.reject('err'),Promise.resolve(2)]).then(console.log);" },
+  usageDescription: "Ignorar fallos y esperar un éxito",
+  usageCode: { lang: "js", content: "Promise.any([fetch('bad'),fetch(url)]).then(console.log);" }
+},
+{
+  id: 192,
+  name: "192. GlobalThis",
+  description: "Referencia al objeto global",
+  code: { lang: "js", content: "console.log(globalThis);" },
+  usageDescription: "Acceder al scope global de manera uniforme",
+  usageCode: { lang: "js", content: "globalThis.miVar=10; console.log(miVar);" }
+},
+{
+  id: 193,
+  name: "193. Optional chaining",
+  description: "Acceder propiedades sin errores",
+  code: { lang: "js", content: "let obj={a:{b:10}};\nconsole.log(obj?.a?.b); console.log(obj?.c?.d);" },
+  usageDescription: "Evitar errores si una propiedad no existe",
+  usageCode: { lang: "js", content: "let x=undefined; console.log(x?.prop);" }
+},
+{
+  id: 194,
+  name: "194. Nullish coalescing",
+  description: "Valor por defecto si null o undefined",
+  code: { lang: "js", content: "let x=null; console.log(x ?? 5);" },
+  usageDescription: "Evitar falsy inesperados",
+  usageCode: { lang: "js", content: "let y=0; console.log(y ?? 10);" }
+},
+{
+  id: 195,
+  name: "195. Logical assignment operators",
+  description: "Asignación con operadores lógicos",
+  code: { lang: "js", content: "let a=1; a ||= 5; let b=0; b &&= 10; console.log(a,b);" },
+  usageDescription: "Simplificar código condicional",
+  usageCode: { lang: "js", content: "let x; x ??=10; console.log(x);" }
+},
+{
+  id: 196,
+  name: "196. BigInt",
+  description: "Números enteros grandes",
+  code: { lang: "js", content: "let big = 9007199254740991n + 1n;\nconsole.log(big);" },
+  usageDescription: "Evitar overflow en enteros grandes",
+  usageCode: { lang: "js", content: "console.log(10n*2n);" }
+},
+{
+  id: 197,
+  name: "197. Dynamic import",
+  description: "Importar módulos dinámicamente",
+  code: { lang: "js", content: "import('./mod.js').then(m=>m.func());" },
+  usageDescription: "Cargar código bajo demanda",
+  usageCode: { lang: "js", content: "const mod = await import('./mod.js'); mod.func();" }
+},
+{
+  id: 198,
+  name: "198. Top-level await",
+  description: "Usar await fuera de funciones async",
+  code: { lang: "js", content: "let data = await fetch('/data.json').then(r=>r.json()); console.log(data);" },
+  usageDescription: "Simplifica scripts modernos",
+  usageCode: { lang: "js", content: "const res = await fetch(url).then(r=>r.text());" }
+},
+{
+  id: 199,
+  name: "199. Import.meta",
+  description: "Información del módulo actual",
+  code: { lang: "js", content: "console.log(import.meta.url);" },
+  usageDescription: "Acceder a la ruta y metadatos del módulo",
+  usageCode: { lang: "js", content: "console.log(import.meta.env);" }
+},
+{
+  id: 200,
+  name: "200. Module namespace exports",
+  description: "Exportar todo desde un módulo",
+  code: { lang: "js", content: "export * from './utils.js';" },
+  usageDescription: "Reexportar utilidades desde un solo punto",
+  usageCode: { lang: "js", content: "import * as utils from './index.js';" }
+},
 
 
 ];

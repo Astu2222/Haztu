@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const sections = [
-  { id: 1, name: "Logica JS", href: "/JS/Logica" },
+  { id: 1, name: "Fundamentos JS", href: "/JS/fundamentos" },
   { id: 2, name: "Imports", href: "/JS/imports" },
   { id: 3, name: "Librerias", href: "/JS/Libraries" },
 ];
